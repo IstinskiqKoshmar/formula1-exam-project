@@ -1,0 +1,4 @@
+@model Formula1.Core.Models.Driver
+@{ ViewData["Title"] = "Нов пилот"; }
+<header class="page-hero small"><p class="eyebrow">CRUD · CREATE</p><h1>Добавяне на пилот</h1></header>
+<form asp-action="Create" method="post" class="edit-form"><partial name="_Form" model="Model" /></form>

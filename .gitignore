@@ -1,0 +1,12 @@
+bin/
+obj/
+.vs/
+*.user
+*.suo
+src/Formula1.Web/formula1.db
+src/Formula1.Web/formula1.db-shm
+src/Formula1.Web/formula1.db-wal
+src/Formula1.Web/App_Data/Keys/
+TestResults/
+artifacts/
+.nuget-local-feed/

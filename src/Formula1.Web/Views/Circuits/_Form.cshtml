@@ -1,0 +1,17 @@
+@model Formula1.Core.Models.Circuit
+<div asp-validation-summary="ModelOnly" class="validation"></div>
+<div class="form-grid">
+    <label class="wide">Име на пистата<input asp-for="Name" /><span asp-validation-for="Name"></span></label>
+    <label>Държава<input asp-for="Country" /><span asp-validation-for="Country"></span></label>
+    <label>Град/регион<input asp-for="City" /><span asp-validation-for="City"></span></label>
+    <label>Дължина (km)<input asp-for="LengthKm" step="0.001" /><span asp-validation-for="LengthKm"></span></label>
+    <label>Обиколки<input asp-for="Laps" /><span asp-validation-for="Laps"></span></label>
+    <label>Първо Гран при<input asp-for="FirstGrandPrixYear" /><span asp-validation-for="FirstGrandPrixYear"></span></label>
+    <label>Рекорд<input asp-for="LapRecord" /><span asp-validation-for="LapRecord"></span></label>
+    <label>Рекордьор<input asp-for="LapRecordHolder" /><span asp-validation-for="LapRecordHolder"></span></label>
+    <label>Години в календара<input asp-for="CalendarYears" /><span asp-validation-for="CalendarYears"></span></label>
+    <label class="check"><input asp-for="IsCurrent" /> В календара за 2026</label>
+    <label class="wide">SVG път за визуализация<input asp-for="LayoutPath" /><span asp-validation-for="LayoutPath"></span></label>
+    <label class="wide">Интересен факт<textarea asp-for="InterestingFact" rows="4"></textarea><span asp-validation-for="InterestingFact"></span></label>
+</div>
+<div class="form-actions"><button class="btn-f1" type="submit">Запази</button><a class="btn-ghost dark" asp-action="Index">Отказ</a></div>

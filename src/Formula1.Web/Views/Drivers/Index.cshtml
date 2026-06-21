@@ -1,0 +1,25 @@
+@model IEnumerable<Formula1.Core.Models.Driver>
+@{ ViewData["Title"] = "Пилоти"; }
+
+<header class="page-hero"><p class="eyebrow">ПИЛОТИ</p><h1>Настояще и легенди</h1><p>Търси по име или националност. Данните могат да се добавят, редактират и изтриват.</p></header>
+<form method="get" class="filter-bar">
+    <input type="search" name="search" value="@ViewBag.Search" placeholder="Име или националност" />
+    <label><input type="checkbox" name="currentOnly" value="true" checked="@(ViewBag.CurrentOnly == true)" /> Само сезон 2026</label>
+    <button type="submit">Търси</button>
+    <a asp-action="Create" class="btn-f1">+ Нов пилот</a>
+</form>
+
+<div class="driver-grid">
+@foreach (var driver in Model)
+{
+    <article class="driver-card" style="--team:@driver.Team?.ColorHex">
+        <div class="driver-number">@driver.CarNumber</div>
+        <div class="driver-initials">@driver.FirstName[0]@driver.LastName[0]</div>
+        <p>@(driver.IsCurrent ? "АКТИВЕН 2026" : "ИСТОРИЧЕСКИ") · @driver.Nationality</p>
+        <h3>@driver.FirstName <strong>@driver.LastName</strong></h3>
+        <p class="team-name">@driver.Team?.Name</p>
+        <div class="mini-stats"><span><b>@driver.Championships</b> титли</span><span><b>@driver.Wins</b> победи</span><span><b>@driver.Podiums</b> подиуми</span></div>
+        <div class="card-actions"><a asp-action="Details" asp-route-id="@driver.Id">Профил</a><a asp-action="Edit" asp-route-id="@driver.Id">Редакция</a><a class="danger-link" asp-action="Delete" asp-route-id="@driver.Id">Изтриване</a></div>
+    </article>
+}
+</div>

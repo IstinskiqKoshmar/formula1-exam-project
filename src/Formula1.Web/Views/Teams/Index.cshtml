@@ -1,0 +1,4 @@
+@model IEnumerable<Formula1.Core.Models.Team>
+@{ ViewData["Title"] = "Отбори"; }
+<header class="page-hero"><p class="eyebrow">КОНСТРУКТОРИ</p><h1>От гаража до подиума</h1><p>Отборите, двигателите и хората зад машините.</p></header>
+<div class="team-list">@foreach(var team in Model){<article style="--team:@team.ColorHex"><div><span class="team-dot"></span><p>@(team.IsCurrent ? "СЕЗОН 2026" : "ИСТОРИЧЕСКИ")</p><h2>@team.Name</h2><small>@team.FullName</small></div><dl><dt>База</dt><dd>@team.BaseCountry</dd><dt>Ръководител</dt><dd>@team.TeamPrincipal</dd><dt>Двигател</dt><dd>@team.EngineSupplier</dd><dt>Първи сезон</dt><dd>@team.FirstSeason</dd><dt>Титли</dt><dd>@team.ConstructorsTitles</dd></dl><div class="team-drivers">@foreach(var driver in team.Drivers.OrderByDescending(x=>x.IsCurrent)){<a asp-controller="Drivers" asp-action="Details" asp-route-id="@driver.Id">@driver.FullName</a>}</div></article>}</div>

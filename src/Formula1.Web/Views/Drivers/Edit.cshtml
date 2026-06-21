@@ -1,0 +1,4 @@
+@model Formula1.Core.Models.Driver
+@{ ViewData["Title"] = "Редакция на пилот"; }
+<header class="page-hero small"><p class="eyebrow">CRUD · UPDATE</p><h1>Редакция на @Model.FullName</h1></header>
+<form asp-action="Edit" method="post" class="edit-form"><input type="hidden" asp-for="Id" /><partial name="_Form" model="Model" /></form>

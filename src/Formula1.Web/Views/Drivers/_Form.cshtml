@@ -1,0 +1,18 @@
+@model Formula1.Core.Models.Driver
+<div asp-validation-summary="ModelOnly" class="validation"></div>
+<div class="form-grid">
+    <label>Име<input asp-for="FirstName" /><span asp-validation-for="FirstName"></span></label>
+    <label>Фамилия<input asp-for="LastName" /><span asp-validation-for="LastName"></span></label>
+    <label>Националност<input asp-for="Nationality" /><span asp-validation-for="Nationality"></span></label>
+    <label>Дата на раждане<input asp-for="DateOfBirth" type="date" /><span asp-validation-for="DateOfBirth"></span></label>
+    <label class="wide">Място на раждане<input asp-for="BirthPlace" /><span asp-validation-for="BirthPlace"></span></label>
+    <label>Състезателен номер<input asp-for="CarNumber" /><span asp-validation-for="CarNumber"></span></label>
+    <label>Отбор<select asp-for="TeamId" asp-items="ViewBag.TeamId"></select><span asp-validation-for="TeamId"></span></label>
+    <label>Световни титли<input asp-for="Championships" /><span asp-validation-for="Championships"></span></label>
+    <label>Победи<input asp-for="Wins" /><span asp-validation-for="Wins"></span></label>
+    <label>Подиуми<input asp-for="Podiums" /><span asp-validation-for="Podiums"></span></label>
+    <label class="check"><input asp-for="IsCurrent" /> Активен през 2026</label>
+    <label class="wide">Биография<textarea asp-for="Biography" rows="5"></textarea><span asp-validation-for="Biography"></span></label>
+    <label class="wide">Интересен факт<textarea asp-for="InterestingFact" rows="3"></textarea><span asp-validation-for="InterestingFact"></span></label>
+</div>
+<div class="form-actions"><button class="btn-f1" type="submit">Запази</button><a class="btn-ghost dark" asp-action="Index">Отказ</a></div>

@@ -1,0 +1,55 @@
+@model Formula1.Web.ViewModels.HomeViewModel
+@{ ViewData["Title"] = "Начало"; }
+
+<section class="hero">
+    <div class="hero-copy">
+        <p class="eyebrow">СЕЗОН 2026 · ИСТОРИЯ ОТ 1950</p>
+        <h1>Скоростта има<br /><em>история.</em></h1>
+        <p>Интерактивен каталог на пилоти, отбори и писти от света на Formula 1 — с биографии, рекорди, любопитни факти и ключови моменти.</p>
+        <div class="hero-actions">
+            <a class="btn-f1" asp-controller="Drivers" asp-action="Index" asp-route-currentOnly="true">Виж пилотите</a>
+            <a class="btn-ghost" asp-controller="History" asp-action="Index">История на F1</a>
+        </div>
+    </div>
+    <div class="speed-mark" aria-hidden="true"><span>F1</span><small>2026</small></div>
+</section>
+
+<section class="stats-strip">
+    <div><strong>@Model.CurrentDrivers</strong><span>активни пилоти</span></div>
+    <div><strong>@Model.CurrentTeams</strong><span>отбора</span></div>
+    <div><strong>@Model.CurrentCircuits</strong><span>писти през 2026</span></div>
+    <div><strong>76</strong><span>сезона история</span></div>
+</section>
+
+<section class="section-head"><div><p class="eyebrow">ЛЕГЕНДИ И ШАМПИОНИ</p><h2>Пилоти, които определят епохи</h2></div><a asp-controller="Drivers" asp-action="Index">Всички пилоти →</a></section>
+<div class="driver-grid">
+@foreach (var driver in Model.FeaturedDrivers)
+{
+    <article class="driver-card" style="--team:@driver.Team?.ColorHex">
+        <div class="driver-number">@driver.CarNumber</div>
+        <div class="driver-initials">@driver.FirstName[0]@driver.LastName[0]</div>
+        <p>@(driver.IsCurrent ? "АКТИВЕН" : "ЛЕГЕНДА") · @driver.Nationality</p>
+        <h3>@driver.FirstName <strong>@driver.LastName</strong></h3>
+        <div class="mini-stats"><span><b>@driver.Championships</b> титли</span><span><b>@driver.Wins</b> победи</span></div>
+        <a asp-controller="Drivers" asp-action="Details" asp-route-id="@driver.Id">Профил →</a>
+    </article>
+}
+</div>
+
+<section class="section-head"><div><p class="eyebrow">КАЛЕНДАР 2026</p><h2>Пистите са характерът на спорта</h2></div><a asp-controller="Circuits" asp-action="Index">Всички писти →</a></section>
+<div class="circuit-grid">
+@foreach (var circuit in Model.FeaturedCircuits)
+{
+    <article class="circuit-card">
+        <svg viewBox="0 0 310 160" role="img" aria-label="Схематично трасе на @circuit.Name"><path d="@circuit.LayoutPath" /></svg>
+        <p>@circuit.Country · @circuit.LengthKm.ToString("0.000") km</p>
+        <h3>@circuit.Name</h3>
+        <a asp-controller="Circuits" asp-action="Details" asp-route-id="@circuit.Id">Детайли →</a>
+    </article>
+}
+</div>
+
+<section class="history-preview">
+    <div><p class="eyebrow">ВРЕМЕВА ЛИНИЯ</p><h2>76 години иновации</h2><p>От първия старт на Силвърстоун до активната аеродинамика и устойчивите горива през 2026 г.</p><a class="btn-f1" asp-controller="History" asp-action="Index">Разгледай историята</a></div>
+    <ol>@foreach (var item in Model.LatestHistory) { <li><strong>@item.Year</strong><span>@item.Title</span></li> }</ol>
+</section>

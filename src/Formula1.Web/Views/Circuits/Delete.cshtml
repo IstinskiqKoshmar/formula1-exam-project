@@ -1,0 +1,3 @@
+@model Formula1.Core.Models.Circuit
+@{ ViewData["Title"] = "Изтриване на писта"; }
+<section class="confirm-box"><p class="eyebrow">CRUD · DELETE</p><h1>Изтриване на @Model.Name?</h1><p>Тази операция премахва записа от базата данни.</p><form asp-action="Delete" method="post"><input type="hidden" name="id" value="@Model.Id" /><button class="btn-danger" type="submit">Да, изтрий</button><a class="btn-ghost dark" asp-action="Index">Отказ</a></form></section>

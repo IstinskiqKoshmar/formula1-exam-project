@@ -1,0 +1,6 @@
+@model Formula1.Core.Models.Circuit
+@{ ViewData["Title"] = Model.Name; }
+<a class="back-link" asp-action="Index">← Назад към пистите</a>
+<section class="circuit-detail"><div><p class="eyebrow">@(Model.IsCurrent ? "КАЛЕНДАР 2026" : "ИСТОРИЧЕСКА ПИСТА")</p><h1>@Model.Name</h1><p>@Model.City, @Model.Country</p><div class="fact-box"><b>Интересен факт</b><p>@Model.InterestingFact</p></div></div><svg viewBox="0 0 310 160"><path d="@Model.LayoutPath" /></svg></section>
+<section class="track-stats"><div><b>@Model.LengthKm.ToString("0.000")</b><span>km дължина</span></div><div><b>@Model.Laps</b><span>обиколки</span></div><div><b>@Model.FirstGrandPrixYear</b><span>първо Гран при</span></div><div><b>@Model.LapRecord</b><span>@Model.LapRecordHolder</span></div></section>
+<section class="content-block"><h2>Присъствие в календара</h2><p>@Model.CalendarYears</p><a class="btn-ghost dark" asp-action="Edit" asp-route-id="@Model.Id">Редактирай данните</a></section>

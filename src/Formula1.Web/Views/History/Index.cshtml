@@ -1,0 +1,4 @@
+@model IEnumerable<Formula1.Core.Models.HistoricalEvent>
+@{ ViewData["Title"] = "История"; }
+<header class="page-hero history-hero"><p class="eyebrow">1950 → 2026</p><h1>История, написана със скорост</h1><p>Ключови технологии, правила и моменти, които превръщат Formula 1 в световен инженерeн шампионат.</p></header>
+<div class="timeline">@foreach(var item in Model){<article><div class="year">@item.Year</div><div class="timeline-body"><span>@item.Category</span><h2>@item.Title</h2><p>@item.Description</p><dl><dt>Ключова фигура</dt><dd>@item.KeyPerson</dd><dt>Място</dt><dd>@item.Location</dd><dt>Значение</dt><dd>@item.Impact</dd></dl></div></article>}</div>

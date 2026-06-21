@@ -1,0 +1,13 @@
+@model Formula1.Core.Models.Driver
+@{ ViewData["Title"] = Model.FullName; }
+
+<a class="back-link" asp-action="Index">← Назад към пилотите</a>
+<section class="profile-hero" style="--team:@Model.Team?.ColorHex">
+    <div class="profile-number">@Model.CarNumber</div>
+    <div><p class="eyebrow">@(Model.IsCurrent ? "ПИЛОТ ПРЕЗ 2026" : "ЛЕГЕНДА НА FORMULA 1")</p><h1>@Model.FirstName <strong>@Model.LastName</strong></h1><p>@Model.Nationality · @Model.Team?.FullName</p></div>
+    <div class="driver-initials large">@Model.FirstName[0]@Model.LastName[0]</div>
+</section>
+<div class="details-grid">
+    <section><h2>Биография</h2><p>@Model.Biography</p><div class="fact-box"><b>Знаете ли, че?</b><p>@Model.InterestingFact</p></div></section>
+    <aside class="data-panel"><h2>Данни</h2><dl><dt>Роден</dt><dd>@Model.DateOfBirth.ToString("dd.MM.yyyy")</dd><dt>Място</dt><dd>@Model.BirthPlace</dd><dt>Титли</dt><dd>@Model.Championships</dd><dt>Победи</dt><dd>@Model.Wins</dd><dt>Подиуми</dt><dd>@Model.Podiums</dd><dt>Номер</dt><dd>@Model.CarNumber</dd></dl><a class="btn-ghost dark" asp-action="Edit" asp-route-id="@Model.Id">Редактирай</a></aside>
+</div>

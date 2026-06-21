@@ -1,0 +1,50 @@
+﻿<!DOCTYPE html>
+<html lang="bg">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] - F1 Архив</title>
+    <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/Formula1.Web.styles.css" asp-append-version="true" />
+</head>
+<body>
+    <header>
+        <nav class="navbar navbar-expand-sm navbar-dark f1-navbar mb-3">
+            <div class="container-fluid">
+                <a class="navbar-brand f1-logo" asp-controller="Home" asp-action="Index"><span>F1</span> АРХИВ</a>
+                <div class="d-sm-inline-flex justify-content-between">
+                    <ul class="navbar-nav flex-grow-1">
+                        <li class="nav-item">
+                            <a class="nav-link" asp-controller="Home" asp-action="Index">Начало</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" asp-controller="Drivers" asp-action="Index">Пилоти</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" asp-controller="Circuits" asp-action="Index">Писти</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" asp-controller="Teams" asp-action="Index">Отбори</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" asp-controller="History" asp-action="Index">История</a>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </nav>
+    </header>
+    <div class="container">
+        <main role="main" class="pb-3">
+            @RenderBody()
+        </main>
+    </div>
+
+    <footer class="border-top footer text-muted">
+        <div class="container">
+            &copy; 2026 - Учебен проект „Формула 1“ · C# · SQL · ASP.NET Core
+        </div>
+    </footer>
+</body>
+</html>

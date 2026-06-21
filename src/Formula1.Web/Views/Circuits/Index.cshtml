@@ -1,0 +1,15 @@
+@model IEnumerable<Formula1.Core.Models.Circuit>
+@{ ViewData["Title"] = "Писти"; }
+<header class="page-hero"><p class="eyebrow">ПИСТИ</p><h1>22 старта. Един шампионат.</h1><p>Текущи и исторически трасета със схематична визуализация и факти.</p></header>
+<form method="get" class="filter-bar"><input type="search" name="search" value="@ViewBag.Search" placeholder="Писта или държава" /><label><input type="checkbox" name="currentOnly" value="true" checked="@(ViewBag.CurrentOnly == true)" /> Само календар 2026</label><button type="submit">Търси</button><a asp-action="Create" class="btn-f1">+ Нова писта</a></form>
+<div class="circuit-grid">
+@foreach (var circuit in Model)
+{
+    <article class="circuit-card @(circuit.IsCurrent ? "" : "historic")">
+        <span class="status">@(circuit.IsCurrent ? "КАЛЕНДАР 2026" : "ИСТОРИЧЕСКА")</span>
+        <svg viewBox="0 0 310 160"><path d="@circuit.LayoutPath" /></svg>
+        <p>@circuit.Country · @circuit.LengthKm.ToString("0.000") km · @circuit.Laps об.</p><h3>@circuit.Name</h3>
+        <div class="card-actions"><a asp-action="Details" asp-route-id="@circuit.Id">Детайли</a><a asp-action="Edit" asp-route-id="@circuit.Id">Редакция</a><a class="danger-link" asp-action="Delete" asp-route-id="@circuit.Id">Изтриване</a></div>
+    </article>
+}
+</div>
